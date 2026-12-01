@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piyush Kumar Singh — Full-Stack Developer & Digital Resource Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandBlue: '#1A73E8',
+            brandTeal: '#00897B',
+            brandAmber: '#F57C00',
+            brandPurple: '#7B1FA2',
+            surfaceOff: '#F8FAFC',
+            surfaceCyan: '#F0F9FF',
+            borderCrisp: '#E2E8F0',
+          },
+          boxShadow: {
+            'card': '0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03)',
+            'card-hover': '0 10px 25px -5px rgba(26, 115, 232, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .subtle-grid {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Custom scrollbar for modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Identity (Generic Code Icon Only - No 3rd Party Logos) -->
+      <a href="#about" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-[#1A73E8] group-hover:bg-[#1A73E8] group-hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-slate-900 text-sm sm:text-base tracking-tight leading-none">Piyush Kumar Singh</span>
+          <span class="text-[11px] font-mono text-[#1A73E8] font-medium mt-0.5">@fullstack.codes</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#about" class="hover:text-[#1A73E8] transition-colors">About</a>
+        <a href="#projects" class="hover:text-[#1A73E8] transition-colors">Projects</a>
+        <a href="#resources" class="hover:text-[#00897B] transition-colors flex items-center gap-1.5">
+          <span>Resource Hub</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-teal-50 text-[#00897B] border border-teal-200 rounded-md">Free & Pro</span>
+        </a>
+        <a href="#skills" class="hover:text-[#1A73E8] transition-colors">Tech Stack</a>
+        <a href="#contact" class="hover:text-[#1A73E8] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Creator Mode Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <button id="creator-mode-btn" onclick="openCreatorModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-[#7B1FA2] border border-purple-200 hover:bg-purple-100/80 transition-colors cursor-pointer" title="Test adding a new resource or project live">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Creator Studio</span>
+        </button>
+
+        <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50" aria-label="Toggle menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2">
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">About</a>
+      <a href="#projects" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Projects</a>
+      <a href="#resources" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-[#00897B] bg-teal-50/50">Resource Hub (Free & Pro)</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Tech Stack</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Contact</a>
+    </div>
+  </header>
+
+  <!-- 1. Hero & Value Proposition Section -->
+  <section id="about" class="relative overflow-hidden bg-gradient-to-b from-[#F0F9FF] via-white to-white border-b border-slate-200/80">
+    <div class="absolute inset-0 subtle-grid opacity-45 pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Intro & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-card text-xs font-medium text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-[#00897B] animate-pulse"></span>
+            <span>B.Tech CSE Undergraduate • India</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-[#1A73E8] font-semibold">Open for Builds & Collaborations</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+            Hi, I’m <span class="text-[#1A73E8]">Piyush Kumar Singh</span>.<br />
+            I build <span class="text-[#00897B]">full-stack systems</span> & share <span class="text-[#F57C00]">developer resources</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Computer Science & Engineering student, full-stack builder, and tech educator behind <span class="font-mono font-semibold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">@fullstack.codes</span>. Explore my engineering projects—from AI book recommendation engines to LL(1) compiler tools—and download structured study guides, architecture decks, and starter bundles.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a href="#resources" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1A73E8] hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Explore Free & Pro Resources</span>
+            </a>
+
+            <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm shadow-card transition-all">
+              <svg class="w-4 h-4 text-[#00897B]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span>View Live Projects</span>
+            </a>
+          </div>
+
+          <!-- Quick Highlight Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg">
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-[#1A73E8]" id="stat-projects">6+</p>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">Core & Full-Stack Builds</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-[#00897B]" id="stat-resources">5+</p>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">Curated Study Kits</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-[#7B1FA2]">100%</p>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">Practical & Exam-Ready</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Resource & Creator Card Preview -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-card p-6 space-y-5 relative">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1A73E8] to-[#00897B] text-white font-bold flex items-center justify-center text-base shadow-sm">
+                  PK
+                </div>
+                <div>
+                  <h2 class="font-bold text-slate-900 text-sm">Piyush Kumar Singh</h2>
+                  <p class="text-xs text-slate-500">Full-Stack & Core CS Educator</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1A73E8] text-xs font-semibold border border-blue-100">
+                @fullstack.codes
+              </span>
+            </div>
+
+            <!-- Spotlight Mini Cards inside Hero Card -->
+            <div class="space-y-3">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Featured Ecosystem</p>
+
+              <div onclick="openResourceModal('res-1')" class="p-3.5 rounded-xl bg-[#F8FAFC] hover:bg-[#F0F9FF] border border-slate-200/90 transition-colors cursor-pointer flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-teal-50 border border-teal-200 text-[#00897B] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-xs font-bold text-slate-900">Full-Stack Web Architecture Deck</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Visual carousel & system flow guide</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-teal-100/80 text-[#00897B] text-[11px] font-bold shrink-0">FREE</span>
+              </div>
+
+              <div onclick="openResourceModal('res-5')" class="p-3.5 rounded-xl bg-[#F8FAFC] hover:bg-amber-50/40 border border-slate-200/90 transition-colors cursor-pointer flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 text-[#F57C00] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                      <polyline points="2 17 12 22 22 17"></polyline>
+                      <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-xs font-bold text-slate-900">All-Access CS & Full-Stack Bundle</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Notes, source code templates & cheatsheets</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-amber-100 text-[#F57C00] text-[11px] font-bold shrink-0">₹399</span>
+              </div>
+
+              <div onclick="openProjectModal('proj-1')" class="p-3.5 rounded-xl bg-[#F8FAFC] hover:bg-purple-50/40 border border-slate-200/90 transition-colors cursor-pointer flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-purple-50 border border-purple-200 text-[#7B1FA2] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1m-8.6 8.6-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-xs font-bold text-slate-900">BookExplorer AI (Flask + Gemini API)</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Inspect system architecture & filters</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-purple-100 text-[#7B1FA2] text-[11px] font-bold shrink-0">BUILD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Share & Earn Digital Resource Hub (Monetization & Lead-Gen Engine) -->
+  <section id="resources" class="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#00897B] text-xs font-semibold">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+            <span>Share & Earn Digital Storefront</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Developer Notes, Decks & <span class="text-[#00897B]">Starter Bundles</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600">
+            Free community study guides to help you master web fundamentals, alongside affordable pro starter kits & PBL source bundles to accelerate your semester projects and interviews.
+          </p>
+        </div>
+
+        <!-- Resource Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="resource-filters">
+          <button onclick="filterResources('all')" data-filter="all" class="res-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#1A73E8] text-white shadow-sm transition-all cursor-pointer">
+            All Resources
+          </button>
+          <button onclick="filterResources('free')" data-filter="free" class="res-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-[#00897B] transition-all cursor-pointer">
+            Free Downloads
+          </button>
+          <button onclick="filterResources('pro')" data-filter="pro" class="res-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-amber-300 hover:text-[#F57C00] transition-all cursor-pointer">
+            Pro Bundles (₹)
+          </button>
+        </div>
+      </div>
+
+      <!-- Resource Cards Grid -->
+      <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Featured Engineering Projects Showcase -->
+  <section id="projects" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1A73E8] text-xs font-semibold">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <span>Engineering & PBL Showcase</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Featured <span class="text-[#1A73E8]">Software & Systems</span> Builds
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600">
+            Hands-on applications spanning Generative AI web apps, compiler design parsers, concurrent socket servers, and fault-tolerant network topologies.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" id="project-filters">
+          <button onclick="filterProjects('All')" data-cat="All" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-sm transition-all cursor-pointer">
+            All
+          </button>
+          <button onclick="filterProjects('Full-Stack & AI')" data-cat="Full-Stack & AI" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-[#1A73E8] transition-all cursor-pointer">
+            Full-Stack & AI
+          </button>
+          <button onclick="filterProjects('Compiler & Systems')" data-cat="Compiler & Systems" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-purple-300 hover:text-[#7B1FA2] transition-all cursor-pointer">
+            Compiler & Systems
+          </button>
+          <button onclick="filterProjects('Networking & Java')" data-cat="Networking & Java" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-[#00897B] transition-all cursor-pointer">
+            Networking & Java
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Technical Skills & Core Focus Areas -->
+  <section id="skills" class="py-16 sm:py-24 bg-[#F0F9FF]/60 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 space-y-2.5">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-[#7B1FA2] text-xs font-semibold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Technical Arsenal</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Skills & <span class="text-[#7B1FA2]">Core CS Foundations</span>
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600">
+          Combining practical full-stack web engineering with deep undergraduate computer science fundamentals.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Group 1: Languages -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-[#1A73E8] flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Programming Languages</h3>
+              <p class="text-xs text-slate-500">Systems, OOP & Scripting</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50/70 text-[#1A73E8] border border-blue-200/80">C++</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50/70 text-[#1A73E8] border border-blue-200/80">Java</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50/70 text-[#1A73E8] border border-blue-200/80">Python</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50/70 text-[#1A73E8] border border-blue-200/80">JavaScript (ES6+)</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50/70 text-[#1A73E8] border border-blue-200/80">SQL</span>
+          </div>
+        </div>
+
+        <!-- Group 2: Web & Backend -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 text-[#00897B] flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Web, Backend & AI</h3>
+              <p class="text-xs text-slate-500">Full-Stack Application Layer</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50/70 text-[#00897B] border border-teal-200/80">HTML5</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50/70 text-[#00897B] border border-teal-200/80">CSS3</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50/70 text-[#00897B] border border-teal-200/80">React.js</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50/70 text-[#00897B] border border-teal-200/80">Flask</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50/70 text-[#00897B] border border-teal-200/80">REST APIs</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-[#F57C00] border border-amber-200/80">Generative AI Integration</span>
+          </div>
+        </div>
+
+        <!-- Group 3: Core Computer Science -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 text-[#7B1FA2] flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Core Computer Science</h3>
+              <p class="text-xs text-slate-500">Theory & Architecture</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50/70 text-[#7B1FA2] border border-purple-200/80">Data Structures & Algorithms</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50/70 text-[#7B1FA2] border border-purple-200/80">Operating Systems</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50/70 text-[#7B1FA2] border border-purple-200/80">DBMS</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50/70 text-[#7B1FA2] border border-purple-200/80">Computer Networks</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50/70 text-[#7B1FA2] border border-purple-200/80">Compiler Design</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50/70 text-[#7B1FA2] border border-purple-200/80">COA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Creator Highlight & Contact / Collaboration Section -->
+  <section id="contact" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left Column: @fullstack.codes Creator Highlight -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#F0F9FF] to-[#F8FAFC] border border-slate-200 shadow-card space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-blue-200 text-[#1A73E8] text-xs font-bold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Tech Content Creator</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Visual Breakdowns at <span class="text-[#1A73E8] font-mono">@fullstack.codes</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              I simplify complex full-stack architectures, JavaScript internals, and core Computer Science topics into bite-sized visual carousels, notes, and practical starter templates for students and developers.
+            </p>
+            <div class="pt-2 space-y-2.5 text-xs font-medium text-slate-700">
+              <div class="flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-md bg-teal-100 text-[#00897B] flex items-center justify-center font-bold">✓</span>
+                <span>Visual Full-Stack & API Architecture Diagrams</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-md bg-teal-100 text-[#00897B] flex items-center justify-center font-bold">✓</span>
+                <span>Semester PBL & Lab Reference Implementations</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-md bg-teal-100 text-[#00897B] flex items-center justify-center font-bold">✓</span>
+                <span>Curated Interview & DSA Pattern Sheets</span>
+              </div>
+            </div>
+            <div class="pt-3">
+              <button onclick="copyHandle()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold shadow-card transition-all cursor-pointer">
+                <svg class="w-4 h-4 text-[#1A73E8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy Creator Handle (@fullstack.codes)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Working Contact & Collaboration Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-card">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Let’s Build or Collaborate</h3>
+            <p class="text-sm text-slate-600 mt-1 mb-6">
+              Have a freelance web app idea, academic project collaboration, or custom digital resource inquiry? Drop a message below.
+            </p>
+
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Your Name</label>
+                  <input type="text" required placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#1A73E8] text-sm transition-colors" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
+                  <input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#1A73E8] text-sm transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Inquiry Topic</label>
+                <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#1A73E8] text-sm transition-colors">
+                  <option value="Freelance Web Development">Freelance Full-Stack Web Development</option>
+                  <option value="Project Collaboration">Project / Hackathon Collaboration</option>
+                  <option value="Digital Resource Inquiry">Digital Resource / Bulk Study Bundle Inquiry</option>
+                  <option value="Content & Sponsorship">@fullstack.codes Educational Content / Partnership</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Message / Project Brief</label>
+                <textarea rows="4" required placeholder="Tell me about what you're building or which resource bundle you need..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#1A73E8] text-sm transition-colors"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1A73E8] hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span>Send Inquiry</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Minimalist Footer -->
+  <footer class="bg-[#F8FAFC] border-t border-slate-200 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-[#1A73E8] text-white flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <span class="text-sm font-bold text-slate-900">Piyush Kumar Singh</span>
+        <span class="text-xs font-mono text-slate-500">• @fullstack.codes</span>
+      </div>
+      <p class="text-xs text-slate-500 text-center sm:text-right">
+        © 2026 Piyush Kumar Singh. Crafted for sharing open knowledge & building resilient software.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PROJECT ARCHITECTURE & DETAILS MODAL                         -->
+  <!-- ===================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden my-8">
+      <div class="px-6 py-4 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between">
+        <span id="pm-category" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-[#1A73E8] border border-blue-200">Category</span>
+        <button onclick="closeModal('project-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 sm:p-7 space-y-5 max-h-[80vh] overflow-y-auto">
+        <div>
+          <h3 id="pm-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">Project Title</h3>
+          <p id="pm-subtitle" class="text-sm text-slate-500 mt-1">Project tagline</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#F0F9FF] border border-blue-100">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#1A73E8] mb-1.5">Problem Solved & Engineering Objective</h4>
+          <p id="pm-problem" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">System Architecture & Pipeline</h4>
+          <div id="pm-architecture" class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs leading-relaxed overflow-x-auto"></div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Key Technical Highlights</h4>
+          <ul id="pm-features" class="space-y-2 text-sm text-slate-700"></ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tech Stack Used</h4>
+          <div id="pm-stack" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-[#F8FAFC] border-t border-slate-200 flex items-center justify-between gap-3">
+        <a href="#contact" onclick="closeModal('project-modal')" class="text-xs font-semibold text-[#1A73E8] hover:underline">
+          Request Walkthrough / Source Discussion →
+        </a>
+        <button onclick="closeModal('project-modal')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 cursor-pointer">
+          Close Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SHARE & EARN RESOURCE PREVIEW / UNLOCK / CHECKOUT MODAL      -->
+  <!-- ===================================================================== -->
+  <div id="resource-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full overflow-hidden my-8">
+      <div class="px-6 py-4 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="rm-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold">FREE</span>
+          <span id="rm-format" class="text-xs font-mono text-slate-500">PDF + Slides</span>
+        </div>
+        <button onclick="closeModal('resource-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <div>
+          <h3 id="rm-title" class="text-xl font-extrabold text-slate-900">Resource Title</h3>
+          <p id="rm-desc" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+        </div>
+
+        <!-- Sample Preview Snippet Box -->
+        <div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Inside This Resource (Sample Preview)</span>
+            <span class="text-[11px] font-mono text-[#1A73E8]">Verified by @fullstack.codes</span>
+          </div>
+          <ul id="rm-toc" class="space-y-1.5 text-xs text-slate-700"></ul>
+          <div id="rm-sample-snippet" class="mt-2 p-3 rounded-lg bg-white border border-slate-200 font-mono text-[11px] text-slate-700 whitespace-pre-line"></div>
+        </div>
+
+        <!-- Interactive Action Area (Free Email Unlock OR Paid INR Checkout) -->
+        <div id="rm-action-box" class="p-4 rounded-xl border">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CREATOR STUDIO (ADD NEW RESOURCE OR PROJECT LIVE)            -->
+  <!-- ===================================================================== -->
+  <div id="creator-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden my-8">
+      <div class="px-6 py-4 bg-purple-50/70 border-b border-purple-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#7B1FA2]"></span>
+          <h3 class="text-sm font-bold text-slate-900">Creator Studio — Publish Live Item</h3>
+        </div>
+        <button onclick="closeModal('creator-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-purple-100/60 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Switcher Tabs -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100">
+          <button type="button" id="tab-add-res" onclick="switchCreatorTab('resource')" class="py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs cursor-pointer">
+            + Add Digital Resource
+          </button>
+          <button type="button" id="tab-add-proj" onclick="switchCreatorTab('project')" class="py-2 rounded-lg text-xs font-bold text-slate-600 cursor-pointer">
+            + Add Portfolio Project
+          </button>
+        </div>
+
+        <!-- Form 1: Add Resource -->
+        <form id="form-add-resource" onsubmit="handleAddResource(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Resource Title</label>
+            <input type="text" id="new-res-title" required placeholder="e.g., Operating Systems Deadlock & Scheduling Notes" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#7B1FA2]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tier & Price (₹ INR)</label>
+              <select id="new-res-price" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#7B1FA2]">
+                <option value="0">Free Lead-Magnet (₹0)</option>
+                <option value="99">₹99 Mini Guide</option>
+                <option value="149">₹149 Study Cheatsheet</option>
+                <option value="199">₹199 Starter Pack</option>
+                <option value="299">₹299 Pro Bundle</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Format Badge</label>
+              <input type="text" id="new-res-format" required value="PDF Guide + Code" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#7B1FA2]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Short Description</label>
+            <textarea id="new-res-desc" rows="2" required placeholder="Briefly describe what learners get inside..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#7B1FA2]"></textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#7B1FA2] hover:bg-purple-800 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+            Publish Resource to Hub
+          </button>
+        </form>
+
+        <!-- Form 2: Add Project -->
+        <form id="form-add-project" onsubmit="handleAddProject(event)" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Project Name</label>
+            <input type="text" id="new-proj-title" required placeholder="e.g., Distributed Rate Limiter API" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#1A73E8]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+              <select id="new-proj-cat" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#1A73E8]">
+                <option value="Full-Stack & AI">Full-Stack & AI</option>
+                <option value="Compiler & Systems">Compiler & Systems</option>
+                <option value="Networking & Java">Networking & Java</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tech Tags (comma-separated)</label>
+              <input type="text" id="new-proj-tags" required placeholder="Python, Flask, React" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#1A73E8]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Summary</label>
+            <textarea id="new-proj-desc" rows="2" required placeholder="What does this project build or solve?" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#1A73E8]"></textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1A73E8] hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+            Add Project to Showcase
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Projects Dataset
+    let projectsData = [
+      {
+        id: 'proj-1',
+        title: 'BookExplorer AI',
+        category: 'Full-Stack & AI',
+        accent: 'blue',
+        subtitle: 'AI-Powered Book Recommendation & Multi-Filter Discovery Web App',
+        summary: 'Full-stack book discovery platform built with HTML, CSS, JavaScript frontend, Python & Flask backend, structured JSON dataset, multi-parameter filtering, and Gemini API integration.',
+        problem: 'Readers often struggle to find books matching nuanced moods, pacing, and niche sub-genres using rigid keyword search alone.',
+        architecture: '[HTML/CSS/JS UI] ──(REST JSON)──> [Python Flask API] ──> [Multi-Filter Engine + JSON Dataset] + [Gemini API Contextual Reasoner]',
+        features: [
+          'Multi-parameter filtering across genre, reading level, rating, and mood tags.',
+          'Context-aware natural language recommendations powered by Gemini API integration.',
+          'Lightweight Python & Flask REST backend serving curated JSON book metadata with fast client rendering.'
+        ],
+        tags: ['HTML5/CSS3', 'JavaScript', 'Python', 'Flask', 'JSON', 'Gemini API']
+      },
+      {
+        id: 'proj-2',
+        title: 'LL(1) Predictive Parser Generator',
+        category: 'Compiler & Systems',
+        accent: 'purple',
+        subtitle: 'Interactive Compiler Design Grammar Analyzer & Derivation Simulator',
+        summary: 'Interactive Compiler Design tool generating FIRST and FOLLOW sets, constructing LL(1) predictive parsing tables, and visualizing step-by-step stack derivations.',
+        problem: 'Manually computing FIRST/FOLLOW sets and tracing stack transitions for context-free grammars is error-prone for CS students learning syntax analysis.',
+        architecture: '[CFG Production Rules] ──> [FIRST/FOLLOW Fixed-Point Solver] ──> [2D LL(1) Parse Table] ──> [Stack-Based Input String Tracer]',
+        features: [
+          'Automated fixed-point computation of FIRST and FOLLOW sets for arbitrary context-free grammars.',
+          'Conflict detection (LL(1) vs non-LL(1) ambiguity alerts) while building the predictive parsing table.',
+          'Step-by-step stack, input buffer, and production action trace for any test token string.'
+        ],
+        tags: ['Compiler Design', 'C++ / Python', 'Context-Free Grammars', 'Parsing Algorithms']
+      },
+      {
+        id: 'proj-3',
+        title: 'Token-Stream Source Code Plagiarism Detector',
+        category: 'Compiler & Systems',
+        accent: 'purple',
+        subtitle: 'Lexical Analysis & Structural Similarity Engine',
+        summary: 'Compiler and algorithms utility analyzing lexical token streams rather than raw text to detect structural code similarity even after variable renaming.',
+        problem: 'Naive text-diff tools fail when identifiers, comments, or whitespace formatting are altered in academic coding submissions.',
+        architecture: '[Raw Source Files] ──> [Lexical Tokenizer & Normalizer] ──> [K-Gram / Subsequence Matcher] ──> [Structural Similarity Score %]',
+        features: [
+          'Strips comments/whitespace and maps identifiers/literals into normalized lexical token categories.',
+          'Computes structural overlap across control-flow and operator token sequences.',
+          'Generates clear similarity breakdowns to distinguish coincidental syntax from structural copying.'
+        ],
+        tags: ['Lexical Analysis', 'Algorithms', 'Python / C++', 'Tokenization']
+      },
+      {
+        id: 'proj-4',
+        title: 'Concurrent Multi-Client Echo Server',
+        category: 'Networking & Java',
+        accent: 'teal',
+        subtitle: 'Thread-Pooled TCP Socket Server with Per-Client Telemetry',
+        summary: 'High-performance Python network server utilizing thread pools to handle simultaneous TCP client connections and track real-time per-client message metrics.',
+        problem: 'Single-threaded blocking socket servers stall when multiple clients transmit payloads concurrently.',
+        architecture: '[TCP Clients 1..N] ══(Sockets)══> [Master Listener] ──> [Bounded ThreadPoolExecutor] ──> [Thread-Safe Metrics Registry]',
+        features: [
+          'Handles multiple simultaneous client sessions cleanly using bounded worker thread pools.',
+          'Tracks per-client packet counts, byte throughput, and active session uptime with thread-safe locks.',
+          'Graceful disconnect cleanup and resilient socket timeout handling.'
+        ],
+        tags: ['Python', 'Socket Programming', 'Multithreading', 'Computer Networks']
+      },
+      {
+        id: 'proj-5',
+        title: 'Redundant Enterprise Network Topology',
+        category: 'Networking & Java',
+        accent: 'teal',
+        subtitle: 'High-Availability Fault-Tolerant Campus & Enterprise Simulation',
+        summary: 'Resilient, multi-layered enterprise network topology engineered in Cisco Packet Tracer with link redundancy and automatic failover routing.',
+        problem: 'Single points of failure in core switches or gateway routers can cause complete departmental outages.',
+        architecture: '[Core Redundant Routers] ══(Dynamic Routing / Failover)══> [Distribution Layer Switches] ──> [VLAN Segmented Access Subnets]',
+        features: [
+          'Hierarchical Core-Distribution-Access architecture with redundant inter-switch links.',
+          'VLAN segmentation, DHCP relay configuration, and dynamic routing convergence upon link failure.',
+          'Verified packet continuity and zero-bottleneck failover testing in Cisco Packet Tracer.'
+        ],
+        tags: ['Cisco Packet Tracer', 'VLANs', 'Routing & Switching', 'Fault Tolerance']
+      },
+      {
+        id: 'proj-6',
+        title: 'Personal Diary Desktop Application',
+        category: 'Networking & Java',
+        accent: 'amber',
+        subtitle: 'Object-Oriented Java Journaling & Local Entry Management System',
+        summary: 'Clean, structured desktop journaling application built in Java applying SOLID OOP principles for local entry creation, search, and organized storage.',
+        problem: 'Distraction-free offline personal journaling with structured date indexing and persistent local file management.',
+        architecture: '[Java Desktop UI] ──> [EntryController (OOP)] ──> [Serialized / Structured Local File Storage]',
+        features: [
+          'Encapsulated data models for dated entries, mood tags, and quick keyword lookup.',
+          'Persistent local storage handling with exception-safe file I/O operations.',
+          'Modular object-oriented class hierarchy designed for maintainability.'
+        ],
+        tags: ['Java', 'OOP', 'Desktop UI', 'File I/O']
+      }
+    ];
+
+    // 2. Share & Earn Digital Resources Dataset
+    let resourcesData = [
+      {
+        id: 'res-1',
+        title: 'Full-Stack Web Architecture & How Websites Work',
+        price: 0,
+        badgeText: 'FREE DOWNLOAD',
+        format: 'Visual Carousel + PDF Deck',
+        accent: 'teal',
+        description: 'A crystal-clear visual breakdown of DNS, HTTP/HTTPS request lifecycles, REST APIs, frontend rendering, and backend databases—crafted from @fullstack.codes.',
+        toc: [
+          'Slide 01–04: Browser URL to DNS Resolution & TCP Handshake',
+          'Slide 05–09: Client-Server Request/Response & REST JSON Payloads',
+          'Slide 10–14: Frontend, Backend, Caching & Database Architecture Map'
+        ],
+        sampleSnippet: `// Client -> REST API Lifecycle Summary\nGET /api/books?genre=scifi HTTP/1.1\nHost: api.bookexplorer.local\n-> 200 OK { "count": 12, "cached": true }`
+      },
+      {
+        id: 'res-2',
+        title: 'Complete JavaScript Mastery Notes',
+        price: 0,
+        badgeText: 'FREE STUDY PDF',
+        format: 'Structured Notes (42 Pages)',
+        accent: 'blue',
+        description: 'Zero-fluff JavaScript reference guide covering Execution Context, Closures, Prototypes & OOP, DOM manipulation, Event Loop, Async/Await, and Fetch API.',
+        toc: [
+          'Module 1: Execution Context, Hoisting, Lexical Scope & Closures',
+          'Module 2: Objects, Prototypal Inheritance & ES6 Classes',
+          'Module 3: Event Loop, Promises, Async/Await & Fetch Error Handling'
+        ],
+        sampleSnippet: `// Async/Await + Fetch Pattern\nasync function fetchUser(id) {\n  const res = await fetch(\`/api/users/\${id}\`);\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  return await res.json();\n}`
+      },
+      {
+        id: 'res-3',
+        title: 'Core CS & Compiler Design PBL Starter Pack',
+        price: 199,
+        badgeText: '₹199 BUNDLE',
+        format: 'Source Code + Lab Report Guide',
+        accent: 'purple',
+        description: 'Complete reference implementation & documentation guide for LL(1) Predictive Parser Generator and Token-Stream Source Code Plagiarism Detector.',
+        toc: [
+          'Clean modular implementations for FIRST/FOLLOW & LL(1) Parse Table',
+          'Lexical Tokenizer & K-gram Similarity Engine starter templates',
+          'Viva Q&A bank + Architecture diagrams for semester PBL evaluation'
+        ],
+        sampleSnippet: `// LL(1) Table Entry Format\nM[NonTerminal, Terminal] = ProductionRule\nExample: M[E', '+'] = "E' -> + T E'"`
+      },
+      {
+        id: 'res-4',
+        title: 'DSA & 50+ Coding Problems Pattern Cheatsheet',
+        price: 149,
+        badgeText: '₹149 CHEATSHEET',
+        format: 'Multi-Language PDF (C++ / Java / Py)',
+        accent: 'amber',
+        description: 'Curated problem-solving playbook organizing 50+ essential interview questions into reusable algorithmic patterns with time/space complexity notes.',
+        toc: [
+          'Sliding Window, Two Pointers & Prefix Sum Templates',
+          'Binary Search on Answer, Recursion & Backtracking Trees',
+          'Graph Traversals (BFS/DFS), Topological Sort & DP State Transitions'
+        ],
+        sampleSnippet: `// Sliding Window Template (C++ / Java / Python)\nint left = 0, ans = 0;\nfor (int right = 0; right < n; right++) {\n  // expand window & shrink while invalid\n}`
+      },
+      {
+        id: 'res-5',
+        title: 'Complete Full-Stack & Core CS Creator Bundle',
+        price: 399,
+        badgeText: '₹399 ALL-ACCESS',
+        format: 'Complete Vault (All 4 Kits + Updates)',
+        accent: 'amber',
+        featured: true,
+        description: 'Get instant lifetime access to every note pack, architecture deck, DSA pattern cheatsheet, and Compiler/Networking PBL starter template in one bundle.',
+        toc: [
+          'Includes Full-Stack Architecture Deck + Complete JS Mastery Notes',
+          'Includes Core CS & Compiler Design PBL Starter Pack (₹199 value)',
+          'Includes DSA 50+ Patterns Cheatsheet (₹149 value) + Future Updates'
+        ],
+        sampleSnippet: `Bundle Savings: ₹348 standalone + bonus Flask & Socket starter boilerplates included.`
+      }
+    ];
+
+    let activeProjectFilter = 'All';
+    let activeResourceFilter = 'all';
+
+    // Render Projects Grid
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = activeProjectFilter === 'All'
+        ? projectsData
+        : projectsData.filter(p => p.category === activeProjectFilter);
+
+      grid.innerHTML = filtered.map(proj => {
+        const badgeStyles = {
+          blue: 'bg-blue-50 text-[#1A73E8] border-blue-200/80',
+          purple: 'bg-purple-50 text-[#7B1FA2] border-purple-200/80',
+          teal: 'bg-teal-50 text-[#00897B] border-teal-200/80',
+          amber: 'bg-amber-50 text-[#F57C00] border-amber-200/80'
+        }[proj.accent] || 'bg-blue-50 text-[#1A73E8] border-blue-200/80';
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${badgeStyles}">
+                  ${proj.category}
+                </span>
+                <div class="w-8 h-8 rounded-lg bg-[#F8FAFC] border border-slate-200 text-slate-600 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${proj.title}</h3>
+                <p class="text-xs font-medium text-slate-500 mt-1">${proj.subtitle}</p>
+              </div>
+
+              <p class="text-sm text-slate-600 leading-relaxed">
+                ${proj.summary}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${proj.tags.map(t => `<span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-[11px] font-mono font-medium text-slate-700">${t}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-slate-100">
+              <button onclick="openProjectModal('${proj.id}')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 text-slate-800 hover:text-[#1A73E8] border border-slate-200 hover:border-blue-200 text-xs font-bold transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+                <span>View Details / Architecture</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('stat-projects').textContent = `${projectsData.length}+`;
+    }
+
+    // Render Resources Grid
+    function renderResources() {
+      const grid = document.getElementById('resources-grid');
+      const filtered = resourcesData.filter(r => {
+        if (activeResourceFilter === 'free') return r.price === 0;
+        if (activeResourceFilter === 'pro') return r.price > 0;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(res => {
+        const isFree = res.price === 0;
+        const badgeStyle = isFree
+          ? 'bg-teal-50 text-[#00897B] border-teal-200'
+          : 'bg-amber-50 text-[#F57C00] border-amber-200';
+        const ringHighlight = res.featured
+          ? 'ring-2 ring-amber-400/60 border-amber-300'
+          : 'border-slate-200';
+
+        return `
+          <article class="bg-white rounded-2xl border ${ringHighlight} p-6 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all flex flex-col justify-between relative">
+            ${res.featured ? `<span class="absolute -top-3 right-5 px-2.5 py-0.5 rounded-full bg-[#F57C00] text-white text-[10px] font-extrabold tracking-wide uppercase shadow-xs">Best Value Bundle</span>` : ''}
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${badgeStyle}">
+                  ${res.badgeText}
+                </span>
+                <span class="text-[11px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                  ${res.format}
+                </span>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-slate-900 leading-snug">
+                ${res.title}
+              </h3>
+
+              <p class="text-sm text-slate-600 leading-relaxed">
+                ${res.description}
+              </p>
+
+              <ul class="space-y-1.5 pt-1">
+                ${res.toc.slice(0, 2).map(item => `
+                  <li class="flex items-start gap-2 text-xs text-slate-600">
+                    <span class="text-[#00897B] font-bold mt-0.5">•</span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-slate-100 flex items-center gap-2.5">
+              <button onclick="openResourceModal('${res.id}')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl ${isFree ? 'bg-[#00897B] hover:bg-teal-700 text-white' : 'bg-[#1A73E8] hover:bg-blue-700 text-white'} text-xs font-bold shadow-xs transition-colors cursor-pointer">
+                ${isFree ? `
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Preview & Free Download</span>
+                ` : `
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                  <span>Preview & Get Bundle (₹${res.price})</span>
+                `}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('stat-resources').textContent = `${resourcesData.length}+`;
+    }
+
+    // Filter Handlers
+    function filterProjects(category) {
+      activeProjectFilter = category;
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-sm transition-all cursor-pointer';
+        } else {
+          btn.className = 'proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-[#1A73E8] transition-all cursor-pointer';
+        }
+      });
+      renderProjects();
+    }
+
+    function filterResources(type) {
+      activeResourceFilter = type;
+      document.querySelectorAll('.res-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === type) {
+          btn.className = 'res-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#1A73E8] text-white shadow-sm transition-all cursor-pointer';
+        } else {
+          btn.className = 'res-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-[#00897B] transition-all cursor-pointer';
+        }
+      });
+      renderResources();
+    }
+
+    // Project Details Modal
+    function openProjectModal(projectId) {
+      const proj = projectsData.find(p => p.id === projectId);
+      if (!proj) return;
+
+      document.getElementById('pm-category').textContent = proj.category;
+      document.getElementById('pm-title').textContent = proj.title;
+      document.getElementById('pm-subtitle').textContent = proj.subtitle;
+      document.getElementById('pm-problem').textContent = proj.problem;
+      document.getElementById('pm-architecture').textContent = proj.architecture;
+
+      document.getElementById('pm-features').innerHTML = proj.features.map(f => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-md bg-blue-50 text-[#1A73E8] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+          <span>${f}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('pm-stack').innerHTML = proj.tags.map(t => `
+        <span class="px-3 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-mono font-semibold text-slate-800">${t}</span>
+      `).join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Resource Preview / Download / Checkout Modal
+    function openResourceModal(resourceId) {
+      const res = resourcesData.find(r => r.id === resourceId);
+      if (!res) return;
+
+      const isFree = res.price === 0;
+      const badge = document.getElementById('rm-badge');
+      badge.textContent = res.badgeText;
+      badge.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold border ${isFree ? 'bg-teal-50 text-[#00897B] border-teal-200' : 'bg-amber-50 text-[#F57C00] border-amber-200'}`;
+
+      document.getElementById('rm-format').textContent = res.format;
+      document.getElementById('rm-title').textContent = res.title;
+      document.getElementById('rm-desc').textContent = res.description;
+      document.getElementById('rm-toc').innerHTML = res.toc.map(item => `
+        <li class="flex items-start gap-2">
+          <span class="text-[#00897B] font-bold">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+      document.getElementById('rm-sample-snippet').textContent = res.sampleSnippet;
+
+      const actionBox = document.getElementById('rm-action-box');
+      if (isFree) {
+        actionBox.className = 'p-4 rounded-xl border border-teal-200 bg-teal-50/50 space-y-3';
+        actionBox.innerHTML = `
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Unlock Instant Free Download</h4>
+            <p class="text-xs text-slate-600 mt-0.5">Enter your email to receive the download link and future @fullstack.codes study drops.</p>
+          </div>
+          <form onsubmit="handleFreeUnlock(event, '${res.id}')" class="flex flex-col sm:flex-row gap-2.5">
+            <input type="email" required placeholder="Enter your email address..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#00897B]" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#00897B] hover:bg-teal-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer shrink-0">
+              Download Now (₹0)
+            </button>
+          </form>
+        `;
+      } else {
+        actionBox.className = 'p-4 rounded-xl border border-amber-200 bg-amber-50/50 space-y-3';
+        actionBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Instant Digital Bundle Access</h4>
+              <p class="text-xs text-slate-600 mt-0.5">UPI / Card / NetBanking supported • Lifetime access</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xl font-extrabold text-slate-900">₹${res.price}</span>
+              <span class="block text-[10px] text-slate-500">INR (One-time)</span>
+            </div>
+          </div>
+          <form onsubmit="handleBundleCheckout(event, '${res.id}')" class="space-y-2.5">
+            <input type="email" required placeholder="Your email for instant bundle delivery..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#1A73E8]" />
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#1A73E8] hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+              Proceed to Instant Checkout • ₹${res.price}
+            </button>
+          </form>
+        `;
+      }
+
+      const modal = document.getElementById('resource-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function handleFreeUnlock(e, resId) {
+      e.preventDefault();
+      const res = resourcesData.find(r => r.id === resId);
+      const actionBox = document.getElementById('rm-action-box');
+      actionBox.innerHTML = `
+        <div class="flex items-center justify-between gap-3 py-1">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#00897B] text-white flex items-center justify-center font-bold text-sm">✓</span>
+            <div>
+              <p class="text-xs font-bold text-slate-900">Unlocked! Ready for Download</p>
+              <p class="text-[11px] text-slate-600">${res.title}</p>
+            </div>
+          </div>
+          <button onclick="triggerSimulatedDownload('${res.title.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 cursor-pointer">
+            Save File
+          </button>
+        </div>
+      `;
+      showToast(`Free resource unlocked: "${res.title}"`, 'teal');
+    }
+
+    function handleBundleCheckout(e, resId) {
+      e.preventDefault();
+      const res = resourcesData.find(r => r.id === resId);
+      const actionBox = document.getElementById('rm-action-box');
+      actionBox.className = 'p-4 rounded-xl border border-teal-200 bg-teal-50/70 space-y-2';
+      actionBox.innerHTML = `
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#00897B] text-white flex items-center justify-center font-bold text-sm">✓</span>
+            <div>
+              <p class="text-xs font-bold text-slate-900">Payment Verified (₹${res.price}) • Access Granted!</p>
+              <p class="text-[11px] text-slate-600">Receipt & archive dispatched to your email.</p>
+            </div>
+          </div>
+          <button onclick="triggerSimulatedDownload('${res.title.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-lg bg-[#00897B] text-white text-xs font-semibold hover:bg-teal-700 cursor-pointer">
+            Download Pack
+          </button>
+        </div>
+      `;
+      showToast(`Order confirmed for "${res.title}" (₹${res.price})!`, 'blue');
+    }
+
+    function triggerSimulatedDownload(title) {
+      const content = `PIYUSH KUMAR SINGH (@fullstack.codes)\nDigital Resource Hub — Official Study & Starter File\n====================================================\nResource: ${title}\nAuthor: Piyush Kumar Singh (CSE Undergraduate, India)\n\nThank you for downloading and supporting @fullstack.codes!\n`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Resource summary file downloaded!', 'teal');
+    }
+
+    // Creator Studio Modal Logic
+    function openCreatorModal() {
+      const modal = document.getElementById('creator-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function switchCreatorTab(tab) {
+      const resForm = document.getElementById('form-add-resource');
+      const projForm = document.getElementById('form-add-project');
+      const tabRes = document.getElementById('tab-add-res');
+      const tabProj = document.getElementById('tab-add-proj');
+
+      if (tab === 'resource') {
+        resForm.classList.remove('hidden');
+        projForm.classList.add('hidden');
+        tabRes.className = 'py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs cursor-pointer';
+        tabProj.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+      } else {
+        projForm.classList.remove('hidden');
+        resForm.classList.add('hidden');
+        tabProj.className = 'py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs cursor-pointer';
+        tabRes.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+      }
+    }
+
+    function handleAddResource(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-res-title').value.trim();
+      const price = parseInt(document.getElementById('new-res-price').value, 10);
+      const format = document.getElementById('new-res-format').value.trim();
+      const desc = document.getElementById('new-res-desc').value.trim();
+
+      resourcesData.unshift({
+        id: 'res-' + Date.now(),
+        title,
+        price,
+        badgeText: price === 0 ? 'FREE DOWNLOAD' : `₹${price} BUNDLE`,
+        format,
+        accent: price === 0 ? 'teal' : 'amber',
+        description: desc,
+        toc: [
+          'Structured visual diagrams & core concept explanations',
+          'Practical implementation snippets & exam-ready notes'
+        ],
+        sampleSnippet: `// Newly published resource by @fullstack.codes\nResource: ${title}`
+      });
+
+      e.target.reset();
+      closeModal('creator-modal');
+      renderResources();
+      showToast(`Published "${title}" to Resource Hub!`, 'purple');
+      document.getElementById('resources').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleAddProject(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-proj-title').value.trim();
+      const category = document.getElementById('new-proj-cat').value;
+      const tags = document.getElementById('new-proj-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+      const summary = document.getElementById('new-proj-desc').value.trim();
+
+      projectsData.unshift({
+        id: 'proj-' + Date.now(),
+        title,
+        category,
+        accent: category === 'Full-Stack & AI' ? 'blue' : (category === 'Compiler & Systems' ? 'purple' : 'teal'),
+        subtitle: `${category} Engineering Build`,
+        summary,
+        problem: 'Designed to solve real-world engineering and performance bottlenecks cleanly.',
+        architecture: `[Client Layer] ──> [Core Logic / API] ──> [Optimized Storage / Output]`,
+        features: [
+          'Clean modular architecture with separation of concerns.',
+          'Built and tested for reliability and crisp developer experience.'
+        ],
+        tags: tags.length ? tags : ['Full-Stack', 'Engineering']
+      });
+
+      e.target.reset();
+      closeModal('creator-modal');
+      renderProjects();
+      showToast(`Added "${title}" to Projects Showcase!`, 'blue');
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Contact Form & Utility Helpers
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Inquiry sent! Piyush will get back to you shortly.', 'blue');
+    }
+
+    function copyHandle() {
+      const tempInput = document.createElement('input');
+      tempInput.value = '@fullstack.codes';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied "@fullstack.codes" to clipboard!', 'teal');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function showToast(message, color = 'blue') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderColors = {
+        blue: 'border-blue-200 bg-white text-slate-800',
+        teal: 'border-teal-200 bg-white text-slate-800',
+        purple: 'border-purple-200 bg-white text-slate-800'
+      };
+      const dotColors = {
+        blue: 'bg-[#1A73E8]',
+        teal: 'bg-[#00897B]',
+        purple: 'bg-[#7B1FA2]'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border ${borderColors[color] || borderColors.blue} shadow-lg text-xs font-semibold transition-all duration-300`;
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full ${dotColors[color] || dotColors.blue} shrink-0"></span>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    // Close modals when clicking backdrop
+    ['project-modal', 'resource-modal', 'creator-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // Initial Render
+    renderResources();
+    renderProjects();
+  </script>
+</body>
+</html>
